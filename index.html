@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Моя визитка | МАГИЯ 3D печати</title>
+    <title>Моя визитка | МАГИЯ 3D ПЕЧАТИ</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -24,24 +24,23 @@
         }
         .avatar img { width: 100%; height: 100%; object-fit: cover; }
         
-        /* Стили для заголовка */
+        /* Первая строка (МАГИЯ 3D) - розово-красная */
         h1 { 
             font-size: 26px; 
             font-weight: 700; 
-            margin-bottom: 4px; /* Немного уменьшили отступ, чтобы вторая строка была ближе */
-            color: #1e293b; 
+            margin-bottom: 4px; 
+            color: #e94560; 
         }
         
-        /* Стили для второй строки (теперь она большая) */
+        /* Вторая строка (ПЕЧАТИ) - розово-красная */
         .title { 
-            font-size: 26px; /* Такой же размер, как у h1 */
-            color: #000000; /* Черный цвет */
-            font-weight: 700; /* Жирный шрифт, как у h1 */
-            margin-bottom: 16px; 
+            font-size: 26px; 
+            color: #e94560; 
+            font-weight: 700; 
+            margin-bottom: 24px; 
             letter-spacing: 0.5px; 
         }
         
-        .company { font-size: 18px; color: #e94560; font-weight: 600; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e2e8f0; }
         .contact-item {
             display: flex; align-items: center; justify-content: center; gap: 12px;
             background: #f8fafc; padding: 14px 20px; border-radius: 60px; margin-bottom: 12px;
@@ -66,10 +65,9 @@
             <img src="logo.jpg" alt="Логотип МАГИЯ 3D">
         </div>
 
-        <!-- Измененная шапка -->
+        <!-- Теперь ПЕЧАТИ заглавными -->
         <h1>МАГИЯ 3D</h1>
-        <div class="title">печати</div>
-        <div class="company">Марина</div>
+        <div class="title">ПЕЧАТИ</div>
 
         <a href="tel:+79288046731" class="contact-item">
             <span class="icon">📞</span>
@@ -101,10 +99,10 @@
 
     <script>
         const contactData = {
-            fullName: "МАГИЯ 3D печати",
+            fullName: "МАГИЯ 3D\nПЕЧАТИ", 
+            firstName: "МАГИЯ 3D",
+            lastName: "ПЕЧАТИ",
             phone: "+79288046731",
-            company: "Марина",
-            jobTitle: "печати",
             website: "https://max.ru/u/f9LHodD0cOLSUYOsuuzVA7eYYZiEYf7jap1NfwM1vRch7g184oFm8c5jYKs",
             note: "Создаём уют и настроение с помощью 3D-печати. Делаем выразительные фигурки, праздничный декор, светильники, брелоки-кликеры, аксессуары и полезные мелочи, которых точно нет в обычном магазине.",
             photoUrl: "logo.jpg"
@@ -130,10 +128,8 @@
             let vcard = [
                 "BEGIN:VCARD",
                 "VERSION:3.0",
-                `N:;${contactData.fullName};;;`,
-                `FN:${contactData.fullName}`,
-                `ORG:${contactData.company}`,
-                `TITLE:${contactData.jobTitle}`,
+                `N:${contactData.lastName};${contactData.firstName};;;`,
+                `FN:${contactData.fullName}`, 
                 `TEL;TYPE=CELL,VOICE:${contactData.phone}`,
                 `URL:${contactData.website}`,
                 `NOTE:${contactData.note}`
@@ -162,14 +158,14 @@
                 
                 const a = document.createElement("a");
                 a.href = url;
-                a.download = "Магия_3D_Марина.vcf";
+                a.download = "Магия_3D.vcf";
                 document.body.appendChild(a);
                 a.click();
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
                 
                 setTimeout(() => {
-                    alert("Карточка контакта создана! Откройте скачанный файл, чтобы сохранить контакт с фото.");
+                    alert("Карточка контакта создана! Откройте скачанный файл, чтобы сохранить контакт.");
                 }, 100);
             } catch (error) {
                 alert("Ошибка при создании контакта. Попробуйте еще раз.");
