@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Моя визитка | МАГИЯ 3D печати</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 48px;
+            max-width: 400px;
+            width: 100%;
+            padding: 32px 24px 40px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            text-align: center;
+            backdrop-filter: blur(2px);
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 60px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: linear-gradient(145deg, #e94560, #533483);
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        h1 {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #1e293b;
+        }
+        .title {
+            font-size: 16px;
+            color: #000000; 
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: 0.5px;
+        }
+        .company {
+            font-size: 18px; 
+            color: #e94560;
+            font-weight: 600;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #f8fafc;
+            padding: 14px 20px;
+            border-radius: 60px;
+            margin-bottom: 12px;
+            text-decoration: none;
+            color: #1e293b;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .contact-item:active {
+            background: #e2e8f0;
+            transform: scale(0.97);
+        }
+        .icon {
+            font-size: 22px;
+            min-width: 32px;
+        }
+        .save-btn {
+            background: linear-gradient(135deg, #e94560, #533483);
+            border: none;
+            width: 100%;
+            padding: 18px 20px;
+            border-radius: 60px;
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            margin-top: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 10px 20px -5px rgba(233,69,96,0.4);
+        }
+        .save-btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 4px 12px rgba(233,69,96,0.4);
+        }
+        .footer {
+            font-size: 12px;
+            color: #94a3b8;
+            margin-top: 24px;
+        }
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="avatar">
+            <img src="logo.jpg" alt="Логотип МАГИЯ 3D">
+        </div>
+
+        <h1>МАГИЯ 3D печати</h1>
+        <div class="title">печати</div>
+        <div class="company">Марина</div>
+
+        <a href="tel:+79288046731" class="contact-item">
+            <span class="icon">📞</span>
+            <span>+7 (928) 804-67-31</span>
+        </a>
+
+        <a href="https://max.ru/u/f9LHodD0cOLSUYOsuuzVA7eYYZiEYf7jap1NfwM1vRch7g184oFm8c5jYKs" class="contact-item" target="_blank">
+            <span class="icon">📩</span>
+            <span>Написать в MAX</span>
+        </a>
+
+        <a href="https://wa.me/message/QQ2L5R7FMKDEO1" class="contact-item" target="_blank">
+            <span class="icon">💬</span>
+            <span>WhatsApp</span>
+        </a>
+
+        <a href="https://www.instagram.com/marinazemlyankuna" class="contact-item" target="_blank">
+            <span class="icon">📸</span>
+            <span>Instagram</span>
+        </a>
+
+        <button class="save-btn" id="saveContactBtn">
+            <span>📇</span> Сохранить в адресную книгу
+        </button>
+        <div class="footer">
+            Нажмите кнопку → разрешите добавление контакта
+        </div>
+    </div>
+
+    <script>
+        const contactData = {
+            fullName: "МАГИЯ 3D печати",
+            phone: "+79288046731",
+            company: "Марина",
+            jobTitle: "печати",
+            website: "https://max.ru/u/f9LHodD0cOLSUYOsuuzVA7eYYZiEYf7jap1NfwM1vRch7g184oFm8c5jYKs",
+            note: "Создаём уют и настроение с помощью 3D-печати. Делаем выразительные фигурки, праздничный декор, светильники, брелоки-кликеры, аксессуары и полезные мелочи, которых точно нет в обычном магазине.",
+            photoUrl: "https://sergo5791.github.io/nfc-visitka/logo.jpg" 
+        };
+
+        function generateVCard() {
+            return [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                `N:;${contactData.fullName};;;`,
+                `FN:${contactData.fullName}`,
+                `ORG:${contactData.company}`,
+                `TITLE:${contactData.jobTitle}`,
+                `TEL;TYPE=CELL,VOICE:${contactData.phone}`,
+                `URL:${contactData.website}`,
+                `NOTE:${contactData.note}`,
+                `PHOTO;VALUE=URI:${contactData.photoUrl}`,
+                "END:VCARD"
+            ].join("\r\n");
+        }
+
+        document.getElementById("saveContactBtn").addEventListener("click", function() {
+            const vcardString = generateVCard();
+            const blob = new Blob([vcardString], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "Магия_3D_Марина.vcf";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            
+            setTimeout(() => {
+                alert("Карточка контакта создана! Проверьте загрузки телефона и откройте файл, чтобы добавить контакт в книгу.");
+            }, 100);
+        });
+    </script>
+</body>
+</html>
