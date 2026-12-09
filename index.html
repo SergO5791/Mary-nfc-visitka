@@ -24,7 +24,6 @@
         }
         .avatar img { width: 100%; height: 100%; object-fit: cover; }
         
-        /* Первая строка (МАГИЯ 3D) - розово-красная */
         h1 { 
             font-size: 26px; 
             font-weight: 700; 
@@ -32,7 +31,6 @@
             color: #e94560; 
         }
         
-        /* Вторая строка (ПЕЧАТИ) - розово-красная */
         .title { 
             font-size: 26px; 
             color: #e94560; 
@@ -73,7 +71,6 @@
             <span>+7 (961) 645-54-34</span>
         </a>
 
-        <!-- Ссылка на MAX обновлена -->
         <a href="https://max.ru/join/VKp721PVuv-LOPDPk0Bs2kHs-VNjmbGYAMB0YvyD400" class="contact-item" target="_blank">
             <span class="icon">📩</span>
             <span>Написать в MAX</span>
@@ -103,7 +100,9 @@
             firstName: "МАГИЯ 3D",
             lastName: "ПЕЧАТИ",
             phone: "+79616455434",
-            website: "https://max.ru/join/VKp721PVuv-LOPDPk0Bs2kHs-VNjmbGYAMB0YvyD400", // Ссылка обновлена и здесь
+            websiteMax: "https://max.ru/join/VKp721PVuv-LOPDPk0Bs2kHs-VNjmbGYAMB0YvyD400",
+            websiteWhatsApp: "https://wa.me/message/QQ2L5R7FMKDEO1",
+            websiteInstagram: "https://www.instagram.com/marinazemlyankuna",
             note: "Создаём уют и настроение с помощью 3D-печати. Делаем выразительные фигурки, праздничный декор, светильники, брелоки-кликеры, аксессуары и полезные мелочи, которых точно нет в обычном магазине.",
             photoUrl: "logo.jpg"
         };
@@ -131,8 +130,12 @@
                 `N:${contactData.lastName};${contactData.firstName};;;`,
                 `FN:${contactData.fullName}`, 
                 `TEL;TYPE=CELL,VOICE:${contactData.phone}`,
-                `URL:${contactData.website}`,
-                `NOTE:${contactData.note}`
+                // Добавляем все три ссылки в контакт (телефон покажет их в разделе "Сайты")
+                `URL;TYPE=MAX:${contactData.websiteMax}`,
+                `URL;TYPE=WhatsApp:${contactData.websiteWhatsApp}`,
+                `URL;TYPE=Instagram:${contactData.websiteInstagram}`,
+                // Дублируем ссылки в примечания, чтобы точно ничего не потерялось
+                `NOTE:${contactData.note}\n\nСсылки:\nMAX: ${contactData.websiteMax}\nWhatsApp: ${contactData.websiteWhatsApp}\nInstagram: ${contactData.websiteInstagram}`
             ];
 
             if (base64Photo) {
