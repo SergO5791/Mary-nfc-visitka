@@ -88,10 +88,12 @@
             firstName: "МАГИЯ 3D",
             lastName: "ПЕЧАТИ",
             phone: "+79616455434",
+            // Ссылки
             websiteMax: "https://max.ru/join/VKp721PVuv-LOPDPk0Bs2kHs-VNjmbGYAMB0YvyD400",
             websiteWhatsApp: "https://wa.me/message/QQ2L5R7FMKDEO1",
             websiteInstagram: "https://www.instagram.com/marinazemlyankuna",
-            note: "Создаём уют и настроение с помощью 3D-печати. Делаем выразительные фигурки, праздничный декор, светильники, брелоки-кликеры, аксессуары и полезные мелочи, которых точно нет в обычном магазине.\n\nНаши ссылки:\nMAX: https://max.ru/join/VKp721PVuv-LOPDPk0Bs2kHs-VNjmbGYAMB0YvyD400\nInstagram: https://www.instagram.com/marinazemlyankuna",
+            // Примечания с заголовками
+            note: "Создаём уют и настроение с помощью 3D-печати. Делаем выразительные фигурки, праздничный декор, светильники, брелоки-кликеры, аксессуары и полезные мелочи, которых точно нет в обычном магазине.\n\nНАШ MAX:\nhttps://max.ru/join/VKp721PVuv-LOPDPk0Bs2kHs-VNjmbGYAMB0YvyD400\n\nНАШ WHATSAPP:\nhttps://wa.me/message/QQ2L5R7FMKDEO1\n\nНАШ INSTAGRAM:\nhttps://www.instagram.com/marinazemlyankuna",
             photoUrl: "logo.jpg"
         };
 
@@ -118,9 +120,10 @@
                 `N:${contactData.lastName};${contactData.firstName};;;`,
                 `FN:${contactData.fullName}`, 
                 `TEL;TYPE=CELL,VOICE:${contactData.phone}`,
-                `URL;TYPE=MAX:${contactData.websiteMax}`,
-                `URL;TYPE=WhatsApp:${contactData.websiteWhatsApp}`,
-                `URL;TYPE=Instagram:${contactData.websiteInstagram}`,
+                // Добавляем названия в поля URL, чтобы телефон показывал их
+                `URL;TYPE=НАШ MAX:${contactData.websiteMax}`,
+                `URL;TYPE=НАШ WHATSAPP:${contactData.websiteWhatsApp}`,
+                `URL;TYPE=НАШ INSTAGRAM:${contactData.websiteInstagram}`,
                 `NOTE:${contactData.note}`
             ];
 
